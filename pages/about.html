@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Shabnam Ara | Founder & Freelance Developer — Nexa Mind Studies</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Meet Shabnam Ara, founder & CEO of Nexa Mind Studies. A freelance developer specializing in AI, mobile apps, and educational technology with 500k+ global app downloads.">
+    <meta name="keywords" content="Shabnam Ara, freelance developer, AI developer, mobile app developer, nexa mind studies about, portfolio, web developer india">
+    <meta name="author" content="Shabnam Ara">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nexamindstudies.com/pages/about.html">
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://nexamindstudies.com/pages/about.html">
+    <meta property="og:title" content="About Shabnam Ara | Founder & Freelance Developer — Nexa Mind Studies">
+    <meta property="og:description" content="Meet Shabnam Ara — AI & mobile app developer, founder of Nexa Mind Studies. 500k+ app downloads and a 4.8 star average rating.">
+    <meta property="og:image" content="https://nexamindstudies.com/assets/images/logo.png">
+    <meta property="og:site_name" content="Nexa Mind Studies">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="About Shabnam Ara | Freelance Developer Portfolio">
+    <meta name="twitter:description" content="AI & mobile app developer. Founder of Nexa Mind Studies. 500k+ app downloads.">
+    <meta name="twitter:image" content="https://nexamindstudies.com/assets/images/logo.png">
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "url": "https://nexamindstudies.com/pages/about.html",
+      "name": "About Nexa Mind Studies",
+      "description": "Learn about Shabnam Ara and Nexa Mind Studies — an AI and mobile app development studio.",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Shabnam Ara",
+        "jobTitle": "Founder & CEO",
+        "worksFor": { "@type": "Organization", "name": "Nexa Mind Studies" },
+        "email": "arashabnam8540@gmail.com",
+        "telephone": "+91-8540933607",
+        "knowsAbout": ["AI Development", "Mobile App Development", "Flutter", "Educational Technology", "UI/UX Design"]
+      }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    
+    <!-- Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    
+    <style>
+        .about-header {
+            padding: 12rem 0 6rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .split-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-content {
+            padding-right: 2rem;
+        }
+
+        .about-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hero Right Side - Floating Tech Universe */
+        .tech-universe {
+            position: relative;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-orb {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            border: var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+            position: absolute;
+            z-index: 10;
+            box-shadow: var(--shadow-glow);
+            animation: pulse-orb 4s infinite alternate;
+        }
+
+        @keyframes pulse-orb {
+            0% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.2); transform: scale(1); }
+            100% { box-shadow: 0 0 50px rgba(59, 130, 246, 0.4); transform: scale(1.05); }
+        }
+
+        .tech-satellite {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            border: var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            color: var(--text-muted);
+            transition: all var(--transition-normal);
+        }
+
+        .tech-satellite:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+            border-color: rgba(255,255,255,0.8);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Orbiting Animation Path */
+        .orbit {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            animation: spin 30s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 520px;
+            height: 520px;
+            animation: spin-reverse 40s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: rotate(-360deg); } }
+
+        /* Place satellites on orbit rings correctly so they don't spin themselves out of orientation */
+        .sat-1 { top: -35px; left: 50%; margin-left: -35px; animation: stabilize 30s linear infinite; }
+        .sat-2 { bottom: -35px; left: 50%; margin-left: -35px; animation: stabilize 30s linear infinite; }
+        .sat-3 { left: -35px; top: 50%; margin-top: -35px; animation: stabilize 30s linear infinite; }
+        .sat-4 { right: -35px; top: 50%; margin-top: -35px; animation: stabilize 30s linear infinite; }
+
+        .sat-5 { top: 15%; left: 15%; animation: stabilize-reverse 40s linear infinite; }
+        .sat-6 { bottom: 15%; right: 15%; animation: stabilize-reverse 40s linear infinite; }
+
+        @keyframes stabilize { 100% { transform: rotate(-360deg); } }
+        @keyframes stabilize-reverse { 100% { transform: rotate(360deg); } }
+
+        /* Founder Section */
+        .founder-section {
+            margin-top: 6rem;
+            position: relative;
+        }
+
+        .founder-card {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(20px);
+            border: var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+        }
+
+        .founder-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15);
+            border-color: rgba(255,255,255,0.9);
+        }
+
+        .founder-accent {
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+            animation: pulse-accent 8s infinite alternate;
+        }
+
+        @keyframes pulse-accent {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .founder-image-wrapper {
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+        }
+
+        .founder-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--glow-blue), var(--glow-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            color: white;
+            border: 4px solid white;
+            box-shadow: var(--shadow-glow);
+            position: relative;
+            animation: float-avatar 6s ease-in-out infinite;
+        }
+
+        @keyframes float-avatar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .founder-avatar::after {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border-radius: 50%;
+            border: 2px dashed rgba(139, 92, 246, 0.5);
+            animation: spin-dashed 20s linear infinite;
+        }
+
+        @keyframes spin-dashed {
+            100% { transform: rotate(360deg); }
+        }
+
+        .founder-info {
+            position: relative;
+            z-index: 1;
+        }
+
+        .founder-label {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            background: var(--brand-gradient);
+            color: white;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4); }
+            100% { box-shadow: 0 4px 25px rgba(236, 72, 153, 0.6); }
+        }
+
+        .founder-name {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .founder-quote {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            font-style: italic;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .founder-contact {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .founder-contact-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.5);
+            border: var(--glass-border-light);
+            border-radius: var(--radius-full);
+            transition: all var(--transition-fast);
+        }
+
+        .founder-contact-item:hover {
+            transform: translateY(-2px);
+            background: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .founder-contact-icon {
+            font-size: 1.2rem;
+            color: var(--glow-blue);
+        }
+
+        @media (max-width: 900px) {
+            .split-layout { grid-template-columns: 1fr; gap: 3rem; }
+            .about-content { padding-right: 0; text-align: center; }
+            .tech-universe { transform: scale(0.7); height: 400px; }
+            
+            .founder-card { flex-direction: column; text-align: center; gap: 2rem; padding: 2.5rem; }
+            .founder-contact { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip to Main Content (Accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand" aria-label="Nexa Mind Studies — Home">
+                <img src="../assets/images/logo.png" alt="Nexa Mind Studies Logo" width="55" height="55">
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            
+            <div class="desktop-nav" id="main-nav">
+                <ul class="navbar-nav" role="list">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link active" aria-current="page">About</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </header>
+
+    <!-- Header -->
+    <main id="main-content">
+    <section class="about-header animate-on-scroll">
+        <div class="container">
+            <h1 class="section-title">The Neural Net of <span class="text-gradient">Innovation</span></h1>
+            <p class="section-subtitle">We merge cutting-edge design methodologies with uncompromised engineering strictly focused on artificial intelligence and mobile architectures.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section pt-0">
+        <div class="container">
+            
+            <div class="split-layout animate-on-scroll">
+                <div class="about-content">
+                    <h3>Futuristic Ideation</h3>
+                    <p>At Nexa Mind Studies, we don't just write code—we construct precise digital experiences. Our team evaluates business pain points through the lens of artificial intelligence, utilizing predictive models and elegant architectures to build software that scales indefinitely.</p>
+                    <p>Our foundation rests on clean mechanics: zero bloat, pure functional logic, and the highest standard of UI/UX glassmorphism aesthetics. Every mobile app, and every enterprise tool we deploy, feels instantly responsive and futuristic.</p>
+                </div>
+                
+                <div class="tech-universe">
+                    <div class="center-orb">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    
+                    <!-- Inner Orbit -->
+                    <div class="orbit">
+                        <div class="tech-satellite sat-1"><i class="fa-brands fa-js"></i></div>
+                        <div class="tech-satellite sat-2"><i class="fa-solid fa-code"></i></div>
+                        <div class="tech-satellite sat-3"><i class="fa-brands fa-figma"></i></div>
+                        <div class="tech-satellite sat-4"><i class="fa-solid fa-database"></i></div>
+                    </div>
+                    
+                    <!-- Outer Orbit -->
+                    <div class="orbit-2">
+                        <div class="tech-satellite sat-5" style="color: #4285F4;"><i class="fa-brands fa-google"></i></div>
+                        <div class="tech-satellite sat-6" style="color: #FFCA28;"><i class="fa-solid fa-fire"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Founder Section -->
+            <div class="founder-section animate-on-scroll">
+                <div class="founder-card">
+                    <div class="founder-accent"></div>
+                    
+                    <div class="founder-image-wrapper">
+                        <div class="founder-avatar">
+                            <span>SA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="founder-info">
+                        <div class="founder-label">Founder & CEO</div>
+                        <h3 class="founder-name">Shabnam Ara</h3>
+                        <p class="founder-quote">
+                            "Innovation isn't just about adopting new technologies; it's about elegantly solving complex human problems with precision, speed, and uncompromising design."
+                        </p>
+                        
+                        <div class="founder-contact">
+                            <a href="https://wa.me/918540933607" target="_blank" class="founder-contact-item">
+                                <i class="fa-brands fa-whatsapp founder-contact-icon" style="color: #25D366;"></i>
+                                +91 8540933607
+                            </a>
+                            <a href="mailto:arashabnam8540@gmail.com" class="founder-contact-item">
+                                <i class="fa-regular fa-envelope founder-contact-icon"></i>
+                                arashabnam8540@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Section -->
+            <div class="section animate-on-scroll">
+                <div class="section-header">
+                    <h2 class="section-title">Nexa <span class="text-gradient">Impact</span></h2>
+                    <p class="section-subtitle">Real-world results delivered through meticulous software engineering and AI-driven methodologies.</p>
+                </div>
+                
+                <div class="stats-mini-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                    <div class="glass-card mini-stat" style="text-align: center; padding: 3rem;">
+                        <i class="fa-solid fa-download" style="font-size: 2.5rem; color: var(--glow-blue); margin-bottom: 1rem;"></i>
+                        <p style="font-size: 3rem; margin: 0.5rem 0;">500k+</p>
+                        <label style="font-size: 1rem;">Global Downloads</label>
+                    </div>
+                    <div class="glass-card mini-stat" style="text-align: center; padding: 3rem;">
+                        <i class="fa-solid fa-user-group" style="font-size: 2.5rem; color: var(--glow-purple); margin-bottom: 1rem;"></i>
+                        <p style="font-size: 3rem; margin: 0.5rem 0;">100k+</p>
+                        <label style="font-size: 1rem;">Monthly Active Users</label>
+                    </div>
+                    <div class="glass-card mini-stat" style="text-align: center; padding: 3rem;">
+                        <i class="fa-solid fa-star" style="font-size: 2.5rem; color: #f59e0b; margin-bottom: 1rem;"></i>
+                        <p style="font-size: 3rem; margin: 0.5rem 0;">4.8</p>
+                        <label style="font-size: 1rem;">Avg Store Rating</label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../assets/images/logo.png" alt="Nexa Mind Studies" style="max-height: 48px;">
+                    <p>Intelligence Redefined. Empowering global users through thoughtful design and smart technology integration.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-google-play"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Nexa</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Our Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Journal</a></li>
+                        <li><a href="contact.html">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Nexa Mind Studies. Precision and Polish.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/firebase.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/chat-widget.js"></script>
+</body>
+</html>

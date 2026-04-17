@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects & Portfolio | AI Apps & Mobile Development — Nexa Mind Studies</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Browse the Nexa Mind Studies project portfolio — AI-powered apps, Flutter mobile applications, and educational technology tools built by freelance developer Shabnam Ara.">
+    <meta name="keywords" content="portfolio projects, AI apps, Flutter apps, mobile app portfolio, freelance developer projects, nexa mind studies apps, android apps india">
+    <meta name="author" content="Shabnam Ara">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nexamindstudies.com/pages/projects.html">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nexamindstudies.com/pages/projects.html">
+    <meta property="og:title" content="Projects & Portfolio — Nexa Mind Studies">
+    <meta property="og:description" content="Explore AI apps, Flutter mobile apps, and educational tools built by Nexa Mind Studies.">
+    <meta property="og:image" content="https://nexamindstudies.com/assets/images/logo.png">
+    <meta property="og:site_name" content="Nexa Mind Studies">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projects & Portfolio — Nexa Mind Studies">
+    <meta name="twitter:description" content="Explore AI apps, Flutter mobile apps and educational tools.">
+    <meta name="twitter:image" content="https://nexamindstudies.com/assets/images/logo.png">
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "url": "https://nexamindstudies.com/pages/projects.html",
+      "name": "Nexa Mind Studies — Projects Portfolio",
+      "description": "A curated collection of AI-powered apps, Flutter mobile applications, and educational technology tools.",
+      "author": {
+        "@type": "Person",
+        "name": "Shabnam Ara",
+        "jobTitle": "Freelance Developer & Founder"
+      },
+      "isPartOf": { "@type": "WebSite", "name": "Nexa Mind Studies", "url": "https://nexamindstudies.com/" }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/details.css">
+    
+    <!-- Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    
+    <style>
+        .projects-header {
+            padding: 12rem 0 6rem;
+            text-align: center;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-bottom: 8rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem;
+            height: 100%;
+        }
+
+        .project-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.2) 100%);
+            border: var(--glass-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: all var(--transition-normal);
+        }
+
+        .project-card:hover .project-logo {
+            background: var(--brand-gradient);
+            color: white;
+            border-color: transparent;
+            transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .project-title {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .tech-tag {
+            background: rgba(255,255,255,0.5);
+            border: var(--glass-border-light);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .project-footer {
+            margin-top: auto;
+            border-top: var(--glass-border-light);
+            padding-top: 1.5rem;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--glow-blue);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+        }
+
+        .project-link:hover {
+            color: var(--glow-purple);
+            transform: translateX(5px);
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip to Main Content (Accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2" style="right: 10vw; bottom: 20vh;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand" aria-label="Nexa Mind Studies — Home">
+                <img src="../assets/images/logo.png" alt="Nexa Mind Studies Logo" width="55" height="55">
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            
+            <div class="desktop-nav" id="main-nav">
+                <ul class="navbar-nav" role="list">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="projects.html" class="nav-link active" aria-current="page">Projects</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="blog.html" class="nav-link">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </header>
+
+    <!-- Header -->
+    <main id="main-content">
+    <section class="projects-header animate-on-scroll">
+        <div class="container">
+            <h1 class="section-title">Digital <span class="text-gradient">Ecosystem</span></h1>
+            <p class="section-subtitle">Explore our portfolio of cutting-edge applications, each meticulously engineered and managed directly via our custom CMS dashboard.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section pt-0">
+        <div class="container">
+            
+            <div class="projects-grid" id="projectsContainer">
+                <!-- Projects will be loaded here via JS -->
+            </div>
+
+        </div>
+    </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../assets/images/logo.png" alt="Nexa Mind Studies" style="max-height: 48px;">
+                    <p>Intelligence Redefined. Empowering global users through thoughtful design and smart technology integration.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-google-play"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Nexa</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Our Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Journal</a></li>
+                        <li><a href="contact.html">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Nexa Mind Studies. Precision and Polish.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/firebase.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/chat-widget.js"></script>
+</body>
+</html>

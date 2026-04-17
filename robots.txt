@@ -1,0 +1,12 @@
+# robots.txt for Nexa Mind Studies
+# https://nexamindstudies.com
+
+# Allow all web crawlers full access
+User-agent: *
+Allow: /
+
+# Block admin panel from being indexed
+Disallow: /admin/
+
+# Point to the sitemap
+Sitemap: https://nexamindstudies.com/sitemap.xml
