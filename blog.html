@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Insights | AI, Mobile Apps & Dev Journal — Nexa Mind Studies</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Read the latest AI development insights, mobile engineering methodologies, and tech articles by Shabnam Ara and Nexa Mind Studies. Deep knowledge for modern developers.">
+    <meta name="keywords" content="AI blog, mobile development blog, tech insights, flutter articles, app development journal, freelance developer blog, shabnam ara blog, nexa mind studies blog">
+    <meta name="author" content="Shabnam Ara">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://nexamindstudies.com/pages/blog.html">
+    <!-- Open Graph -->
+    <meta property="og:type" content="blog">
+    <meta property="og:url" content="https://nexamindstudies.com/pages/blog.html">
+    <meta property="og:title" content="Blog & Insights | AI, Mobile Apps & Dev Journal — Nexa Mind Studies">
+    <meta property="og:description" content="AI development insights, mobile engineering articles, and tech deep-dives from Nexa Mind Studies.">
+    <meta property="og:image" content="https://nexamindstudies.com/assets/images/logo.png">
+    <meta property="og:site_name" content="Nexa Mind Studies">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blog & Insights — Nexa Mind Studies">
+    <meta name="twitter:description" content="AI development insights, mobile engineering articles, and tech deep-dives.">
+    <meta name="twitter:image" content="https://nexamindstudies.com/assets/images/logo.png">
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "url": "https://nexamindstudies.com/pages/blog.html",
+      "name": "Nexa Mind Studies — Deep Insights Journal",
+      "description": "Latest findings on artificial intelligence, mobile engineering, and educational technology.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Nexa Mind Studies",
+        "url": "https://nexamindstudies.com/",
+        "logo": "https://nexamindstudies.com/assets/images/logo.png"
+      },
+      "author": { "@type": "Person", "name": "Shabnam Ara" }
+    }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/details.css">
+    
+    <!-- Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+    
+    <style>
+        .blog-header {
+            padding: 12rem 0 6rem;
+            text-align: center;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-bottom: 8rem;
+        }
+
+        .blog-card {
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem;
+            height: 100%;
+            position: relative;
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            color: var(--glow-blue);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .blog-date i {
+            font-size: 0.75rem;
+        }
+
+        .blog-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            transition: color var(--transition-fast);
+        }
+
+        .blog-card:hover .blog-title {
+            color: var(--glow-purple);
+        }
+
+        .blog-desc {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .blog-footer {
+            margin-top: auto;
+            border-top: var(--glass-border-light);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+        }
+
+        .blog-card:hover .read-more {
+            color: var(--glow-pink);
+            transform: translateX(5px);
+        }
+
+        .read-more i {
+            font-size: 0.8rem;
+            transition: transform var(--transition-fast);
+        }
+
+        .blog-card:hover .read-more i {
+            transform: translateX(3px);
+        }
+        
+        .blog-category {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--glow-purple);
+            border-radius: var(--radius-full);
+            font-weight: 500;
+        }
+
+        /* Loading Skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #f8f8f8 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: var(--radius-sm);
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Archive Sidebar Styles */
+        .blog-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 4rem;
+        }
+
+        .archive-sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .archive-card {
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .archive-title {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .archive-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .archive-item {
+            margin-bottom: 1.25rem;
+            padding-bottom: 1.25rem;
+            border-bottom: var(--glass-border-light);
+        }
+
+        .archive-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .archive-link {
+            display: block;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-color);
+            transition: color var(--transition-fast);
+        }
+
+        .archive-link:hover {
+            color: var(--glow-blue);
+        }
+
+        .archive-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.4rem;
+        }
+
+        @media (max-width: 1024px) {
+            .blog-layout {
+                grid-template-columns: 1fr;
+            }
+            .archive-sidebar {
+                position: static;
+                margin-top: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Skip to Main Content (Accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Animated Background -->
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-3" style="left: auto; right: -10vw;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header role="banner">
+    <nav class="navbar" aria-label="Main navigation">
+        <div class="container">
+            <a href="../index.html" class="navbar-brand" aria-label="Nexa Mind Studies — Home">
+                <img src="../assets/images/logo.png" alt="Nexa Mind Studies Logo" width="55" height="55">
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            
+            <div class="desktop-nav" id="main-nav">
+                <ul class="navbar-nav" role="list">
+                    <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="blog.html" class="nav-link active" aria-current="page">Blog</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    </header>
+
+    <!-- Header -->
+    <main id="main-content">
+    <section class="blog-header animate-on-scroll">
+        <div class="container">
+            <h1 class="section-title">Deep <span class="text-gradient">Insights</span></h1>
+            <p class="section-subtitle">Discover our latest findings, artificial intelligence updates, and mobile engineering methodologies written by our senior developers.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="section pt-0">
+        <div class="container">
+            
+            <div class="blog-layout">
+                <!-- Blog Grid -->
+                <div class="blog-grid" id="blogsContainer">
+                    <!-- Blogs will be loaded here via JS -->
+                </div>
+
+                <!-- Archive Sidebar -->
+                <aside class="archive-sidebar">
+                    <div class="glass-card archive-card">
+                        <h3 class="archive-title"><i class="fa-solid fa-clock-rotate-left"></i> Past Journals</h3>
+                        <div id="archiveContainer">
+                            <!-- Injected by JS -->
+                            <p class="text-muted" style="font-size: 0.9rem;">Archiving your journey...</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Blog Detail Modal -->
+    <div id="blogModal" class="modal-overlay">
+        <!-- Injected by JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../assets/images/logo.png" alt="Nexa Mind Studies" style="max-height: 48px;">
+                    <p>Intelligence Redefined. Empowering global users through thoughtful design and smart technology integration.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fa-brands fa-google-play"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Nexa</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="projects.html">Our Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="blog.html">Journal</a></li>
+                        <li><a href="contact.html">Contact Form</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Nexa Mind Studies. Precision and Polish.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/firebase.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/chat-widget.js"></script>
+</body>
+</html>
